@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>交接班卡片和值班配置修改 - 静态评审原型</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="review-shell">
+    <aside class="left-nav">
+      <div class="project-name">交接班卡片和值班配置修改</div>
+      <div class="project-meta">静态评审原型 / 脱敏示例数据</div>
+      <button class="nav-btn active" data-page="card">交接班卡片</button>
+      <button class="nav-btn" data-page="group">小组配置</button>
+      <button class="nav-btn" data-page="patient">添加/编辑对象</button>
+      <button class="nav-btn" data-page="duty">值班名单保留</button>
+    </aside>
+
+    <main class="main-area">
+      <header class="page-header">
+        <div>
+          <h1 id="pageTitle">交接班卡片</h1>
+          <p id="pageSubtitle">将原“责任归属”调整为“小组”，新增“责任教育师”。</p>
+        </div>
+        <div class="header-actions">
+          <button class="ghost-btn" id="resetBtn">重置演示</button>
+        </div>
+      </header>
+
+      <div class="page-layout">
+        <section class="prototype-stage">
+          <section class="page-panel active" id="page-card">
+            <div class="toolbar-line">
+              <span class="toolbar-title">交接班卡片预览</span>
+              <div class="segmented">
+                <button class="seg active" data-card-mode="filled">已设置</button>
+                <button class="seg" data-card-mode="empty">未设置</button>
+              </div>
+            </div>
+
+            <div class="card-canvas">
+              <article class="handoff-card">
+                <div class="entity-head">
+                  <div class="avatar">
+                    <div class="avatar-eye"></div>
+                  </div>
+                  <div class="entity-main">
+                    <div class="entity-name">示例对象 A</div>
+                    <div class="entity-tag">虚拟状态-评审示例</div>
+                  </div>
+                </div>
+                <div class="base-grid">
+                  <div>年龄：<span>-</span></div>
+                  <div>性别：<span>-</span></div>
+                  <div>身高：<span>-cm</span></div>
+                  <div>体重：<span>-kg</span></div>
+                </div>
+                <div class="card-line"></div>
+                <div class="info-lines">
+                  <div>服务类型：<span>虚拟类型</span></div>
+                  <div>服务流程：<span>虚拟流程</span></div>
+                  <div>服务结束时间：<span>2026-01-15</span></div>
+                  <div>联系方式：<span>虚拟联系方式-001</span></div>
+                  <div>小组：<span id="cardGroup">示例一组</span></div>
+                  <div>责任教育师：<span id="cardTeacher">示例教育师 A</span></div>
+                  <div>卡片创建编号：<span>DEMO-0001(2026-01-01)</span></div>
+                  <div>设备绑定：<span>未绑定</span></div>
+                  <div>资料完善度：<span>示例状态</span></div>
+                </div>
+              </article>
+            </div>
+          </section>
+
+          <section class="page-panel" id="page-group">
+            <div class="system-page">
+              <div class="system-titlebar">
+                <span>小组配置</span>
+                <button class="cyan-btn" id="openAddGroup">添加</button>
+              </div>
+              <table class="system-table">
+                <thead>
+                  <tr>
+                    <th>小组名称</th>
+                    <th>组长</th>
+                    <th>组员</th>
+                    <th>状态</th>
+                    <th>操作</th>
+                  </tr>
+                </thead>
+                <tbody id="groupTable"></tbody>
+              </table>
+            </div>
+          </section>
+
+          <section class="page-panel" id="page-patient">
+            <div class="system-page narrow">
+              <div class="system-titlebar">
+                <span>编辑对象</span>
+                <button class="cyan-btn" id="savePatient">保存</button>
+              </div>
+              <div class="form-grid">
+                <label>对象名称：</label>
+                <input value="示例对象 A">
+                <label>联系方式：</label>
+                <input value="虚拟联系方式-001">
+                <label>小组：</label>
+                <select id="groupSelect"></select>
+                <label>责任教育师：</label>
+                <select id="teacherSelect"></select>
+              </div>
+              <div class="hint-line">选择小组后，责任教育师默认带出该组组长，可在当前小组内重新选择。</div>
+            </div>
+          </section>
+
+          <section class="page-panel" id="page-duty">
+            <div class="system-page">
+              <div class="system-titlebar">
+                <span>值班名单</span>
+                <button class="cyan-btn">添加</button>
+              </div>
+              <div class="duty-modal-copy">
+                <div class="modal-like-head">
+                  <span></span>
+                  <strong>值班名单</strong>
+                  <span>×</span>
+                </div>
+                <div class="name-tags">
+                  <span>示例人员 A</span><span>示例人员 B</span><span>示例人员 C</span><span>示例人员 D</span>
+                  <span>示例人员 E</span><span>示例人员 F</span><span>示例人员 G</span><span>示例人员 H</span>
+                  <span>示例人员 I</span><span>示例人员 J</span><span>示例人员 K</span><span>示例人员 L</span>
+                </div>
+              </div>
+              <div class="night-form">
+                <label>早班：</label>
+                <select><option>示例人员 A</option></select>
+                <label>晚班：</label>
+                <select><option>示例人员 B</option></select>
+                <label>交接说明：</label>
+                <textarea placeholder="这里展示虚拟交接内容，不保存真实数据。"></textarea>
+              </div>
+            </div>
+          </section>
+        </section>
+
+        <aside class="explain-panel">
+          <h2>页面说明</h2>
+          <div id="pageNotes"></div>
+        </aside>
+      </div>
+    </main>
+  </div>
+
+  <div class="modal-mask" id="groupModal" aria-hidden="true">
+    <div class="group-dialog" role="dialog" aria-modal="true" aria-labelledby="dialogTitle">
+      <div class="dialog-head">
+        <span></span>
+        <strong id="dialogTitle">添加小组</strong>
+        <button id="closeDialog" aria-label="关闭">×</button>
+      </div>
+      <div class="dialog-body">
+        <div class="dialog-row">
+          <label>小组名称：</label>
+          <input id="dialogGroupName" placeholder="请输入小组名称">
+        </div>
+        <div class="dialog-row">
+          <label>组长：</label>
+          <select id="dialogLeader"></select>
+        </div>
+        <div class="dialog-row top">
+          <label>组员：</label>
+          <div>
+            <div class="member-box" id="memberBox"></div>
+            <p class="field-tip">组长默认纳入组员；人员可无平台账号，本页仅演示归属展示规则。</p>
+          </div>
+        </div>
+        <div class="dialog-row">
+          <label>状态：</label>
+          <select id="dialogState">
+            <option value="on">启用</option>
+            <option value="off">停用</option>
+          </select>
+        </div>
+      </div>
+      <div class="dialog-foot">
+        <button class="plain-btn" id="cancelDialog">取消</button>
+        <button class="cyan-btn" id="saveDialog">保存</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast">已保存</div>
+  <script src="./app.js"></script>
+</body>
+</html>
